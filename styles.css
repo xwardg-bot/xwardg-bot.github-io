@@ -324,8 +324,92 @@ pre { padding: 0.75rem; overflow: auto; }
 }
 
 /* Stack options vertically on narrow screens */
-@media (max-width: 600px) {
+
+/* ---- Responsive and mobile web design (Milestone 3) ---- */
+
+/* Small screens: phones and narrow viewports */
+@media (max-width: 640px) {
+  /* Stack header content and center the brand */
+  .header {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0.75rem 0.75rem 0.5rem;
+    gap: 0.5rem;
+  }
+
+  .header .brand {
+    justify-content: center;
+  }
+
+  .nav {
+    margin-left: 0;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .nav a {
+    flex: 1 1 calc(50% - 0.5rem);
+    text-align: center;
+    padding: 0.45rem 0.6rem;
+  }
+
+  /* Tighter wrapper padding on very small screens */
+  .wrapper {
+    padding: 1rem 0.75rem 2rem;
+  }
+
+  /* Single column card/grid layouts */
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .keygrid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Make wide tables scroll horizontally instead of overflowing */
+  table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Quiz form padding and controls */
   .quiz-form {
     padding: 1rem;
+  }
+
+  .quiz-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .quiz-actions .btn,
+  .quiz-actions .btn-primary,
+  .quiz-actions .btn-secondary {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* Larger screens: desktops and wide laptops */
+@media (min-width: 960px) {
+  body {
+    font-size: 17px;
+  }
+
+  .wrapper {
+    padding: 2rem 1.5rem 3rem;
+  }
+
+  .grid {
+    grid-gap: 1.5rem;
+  }
+
+  .keygrid {
+    gap: 1rem;
   }
 }
